@@ -4,4 +4,7 @@ export enum PaymentMethod {
   DEBIT_CARD = 'DEBIT_CARD',
   PIX = 'PIX',
   BANK_SLIP = 'BANK_SLIP',
+  PROMISSORY = 'PROMISSORY',
+  OTHER = 'OTHER',
 }
+

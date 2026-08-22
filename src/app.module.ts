@@ -26,6 +26,8 @@ import { UsersModule } from './users/users.module';
 import { User } from './users/entities/user.entity';
 import { AuthModule } from './auth/auth.module';
 import { JwtAuthGuard } from './auth/guards/jwt-auth.guard';
+import { CashEntriesModule } from './cash-entries/cash-entries.module';
+import { CashEntry } from './cash-entries/entities/cash-entry.entity';
 
 @Module({
   imports: [
@@ -55,6 +57,7 @@ import { JwtAuthGuard } from './auth/guards/jwt-auth.guard';
           OrderItem,
           Payment,
           User,
+          CashEntry,
         ],
         synchronize: true,
       }),
@@ -68,6 +71,7 @@ import { JwtAuthGuard } from './auth/guards/jwt-auth.guard';
     OrdersModule,
     UsersModule,
     AuthModule,
+    CashEntriesModule,
   ],
   controllers: [AppController],
   providers: [
