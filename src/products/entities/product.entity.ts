@@ -4,14 +4,14 @@ import { Supplier } from '../../suppliers/entities/supplier.entity';
 import { Brand } from '../../brands/entities/brand.entity';
 
 @Entity('products')
-@TableInheritance({ column: { type: 'varchar', name: 'product_type' } })
+@TableInheritance({ column: { type: 'varchar', name: 'productType' } })
 export abstract class Product {
   @ApiProperty({ description: 'The unique identifier (UUID) of the product', example: '123e4567-e89b-12d3-a456-426614174000' })
   @PrimaryGeneratedColumn('uuid')
   id: string;
 
   @ApiProperty({ description: 'The type of product', example: 'lens' })
-  @Column({ name: 'product_type', insert: false, update: false })
+  @Column({ name: 'product_type', type: 'varchar' })
   productType: string;
 
   @ApiProperty({ description: 'The name of the product', example: 'Premium Anti-Reflexive Lens' })
