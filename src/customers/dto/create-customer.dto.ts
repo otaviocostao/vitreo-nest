@@ -70,8 +70,12 @@ export class CreateCustomerDto {
   @ApiPropertyOptional({ description: 'State abbreviation (UF)', enum: BrazilianState, example: BrazilianState.SP })
   @IsEnum(BrazilianState)
   @IsOptional()
-  @Transform(({ value }) => value === '' ? null : value)
-  state?: BrazilianState;
+  @Transform(({ value }) => {
+    if (typeof value !== 'string') return value;
+    const trimmed = value.trim().toUpperCase();
+    return trimmed === '' ? null : trimmed;
+  })
+  state?: BrazilianState | null;
 
   @ApiPropertyOptional({ description: 'ZIP/Postal code', example: '01310-100' })
   @IsString()

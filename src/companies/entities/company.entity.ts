@@ -60,9 +60,9 @@ export class Company {
   @Column({ nullable: true })
   city?: string;
 
-  @ApiPropertyOptional({ description: 'State abbreviation (UF)', enum: BrazilianState, example: BrazilianState.SP, default: BrazilianState.BA })
-  @Column({ type: 'enum', enum: BrazilianState, default: BrazilianState.BA, nullable: true })
-  state?: BrazilianState;
+  @ApiPropertyOptional({ description: 'State abbreviation (UF)', enum: BrazilianState, example: BrazilianState.SP })
+  @Column({ type: 'enum', enum: BrazilianState, nullable: true })
+  state?: BrazilianState | null;
 
   @ApiPropertyOptional({ description: 'ZIP/Postal code - 8 digits', example: '01310100' })
   @Column({ name: 'zip_code', length: 8, nullable: true })
