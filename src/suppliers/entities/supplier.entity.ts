@@ -1,6 +1,7 @@
 import { Column, Entity, OneToMany, PrimaryGeneratedColumn } from 'typeorm';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Brand } from '../../brands/entities/brand.entity';
+import { BrazilianState } from '../../common/enums/brazilian-state.enum';
 
 @Entity('suppliers')
 export class Supplier {
@@ -60,9 +61,9 @@ export class Supplier {
   @Column({ nullable: true })
   city?: string;
 
-  @ApiPropertyOptional({ description: 'State abbreviation or name', example: 'SP', default: 'Bahia' })
-  @Column({ default: 'Bahia', nullable: true })
-  state?: string;
+  @ApiPropertyOptional({ description: 'State abbreviation (UF)', enum: BrazilianState, example: BrazilianState.SP, default: BrazilianState.BA })
+  @Column({ type: 'enum', enum: BrazilianState, default: BrazilianState.BA, nullable: true })
+  state?: BrazilianState;
 
   @ApiPropertyOptional({ description: 'ZIP/Postal code - 8 digits', example: '01310100' })
   @Column({ name: 'zip_code', length: 8, nullable: true })

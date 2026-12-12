@@ -1,11 +1,14 @@
 import {
   IsEmail,
+  IsEnum,
   IsNotEmpty,
   IsOptional,
   IsString,
   Length,
 } from 'class-validator';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { Transform } from 'class-transformer';
+import { BrazilianState } from '../../common/enums/brazilian-state.enum';
 
 export class CreateCompanyDto {
   @ApiProperty({ description: 'Corporate name of the company', example: 'Vitreo Corp S/A' })
@@ -74,10 +77,11 @@ export class CreateCompanyDto {
   @IsOptional()
   city?: string;
 
-  @ApiPropertyOptional({ description: 'State abbreviation or name', example: 'SP' })
-  @IsString()
+  @ApiPropertyOptional({ description: 'State abbreviation (UF)', enum: BrazilianState, example: BrazilianState.SP })
+  @IsEnum(BrazilianState)
   @IsOptional()
-  state?: string;
+  @Transform(({ value }) => value === '' ? null : value)
+  state?: BrazilianState;
 
   @ApiPropertyOptional({ description: 'ZIP/Postal code - 8 digits', example: '01310100' })
   @IsString()

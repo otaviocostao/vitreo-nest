@@ -1,6 +1,7 @@
-import { IsNotEmpty, IsOptional, IsString, IsBoolean, Length, IsEmail } from 'class-validator';
+import { IsNotEmpty, IsOptional, IsString, IsBoolean, Length, IsEmail, IsEnum } from 'class-validator';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Transform } from 'class-transformer';
+import { BrazilianState } from '../../common/enums/brazilian-state.enum';
 
 export class CreateSupplierDto {
   @ApiProperty({ description: 'Corporate name of the supplier', example: 'Vitreo Corp S/A' })
@@ -70,10 +71,11 @@ export class CreateSupplierDto {
   @IsOptional()
   city?: string;
 
-  @ApiPropertyOptional({ description: 'State abbreviation or name', example: 'SP' })
-  @IsString()
+  @ApiPropertyOptional({ description: 'State abbreviation (UF)', enum: BrazilianState, example: BrazilianState.SP })
+  @IsEnum(BrazilianState)
   @IsOptional()
-  state?: string;
+  @Transform(({ value }) => value === '' ? null : value)
+  state?: BrazilianState;
 
   @ApiPropertyOptional({ description: 'ZIP/Postal code - 8 digits', example: '01310100' })
   @IsString()
